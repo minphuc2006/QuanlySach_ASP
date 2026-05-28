@@ -27,7 +27,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
+app.UseDefaultFiles(); // Tự động tìm file index.html
+app.UseStaticFiles();  // Cho phép truy cập file trong wwwroot
 app.UseAuthorization();
 
 app.MapStaticAssets();

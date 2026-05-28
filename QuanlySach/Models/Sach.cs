@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema; // Thêm dòng này
 
 namespace QuanlySach.Models
 {
@@ -7,13 +8,15 @@ namespace QuanlySach.Models
         [Key]
         public int Id { get; set; }
 
-        [Required(ErrorMessage = "Tên sách không được để trống")]
+        [Required]
         public string Title { get; set; }
 
-        [Required(ErrorMessage = "Tác giả không được để trống")]
+        [Required]
         public string Author { get; set; }
 
-        [Range(1, double.MaxValue, ErrorMessage = "Giá sách phải lớn hơn 0")]
+        // Thêm dòng này để định nghĩa kiểu dữ liệu trong SQL
+        [Column(TypeName = "decimal(18,2)")]
+        [Range(0.01, double.MaxValue, ErrorMessage = "Giá phải lớn hơn 0")]
         public decimal Price { get; set; }
     }
 }
